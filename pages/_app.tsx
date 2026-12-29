@@ -1,19 +1,18 @@
 import type { AppProps } from "next/app";
-import Head from "next/head";
-import type { NextPageWithLayout } from "@/libs/types/page";
-import "../styles/globals.css";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { CssBaseline } from "@mui/material";
+import { light } from "../scss/MaterialTheme";
+import { useState } from "react";
 
-type Props = AppProps & { Component: NextPageWithLayout };
+export default function App({ Component, pageProps }: AppProps) {
+  // @ts-ignore
+  const [theme, setTheme] = useState(createTheme(light));
 
-export default function App({ Component, pageProps }: Props) {
-  const getLayout = Component.getLayout ?? ((page) => page);
-
+  // Socket.io, Redux, Mui ...
   return (
-    <>
-      <Head>
-        <title>Nestar</title>
-      </Head>
-      {getLayout(<Component {...pageProps} />)}
-    </>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Component {...pageProps} />
+    </ThemeProvider>
   );
 }
